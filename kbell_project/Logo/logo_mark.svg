@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><pattern id="haz" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+<rect width="80" height="80" fill="#111"/><rect width="40" height="80" fill="#FF5A1F"/></pattern></defs>
+  <rect width="1024" height="1024" fill="#111111"/>
+  <rect x="64" y="64" width="896" height="896" fill="none" stroke="#F4F1EA" stroke-width="10"/>
+  <g transform="translate(512 610) scale(0.8) skewX(-8)">
+    <text x="0" y="0" text-anchor="middle" font-family="Anton" font-size="560" fill="#F4F1EA" letter-spacing="-10">SA</text>
+    <g fill="#F4F1EA">
+      
+      <path d="M28 -40 h30 v150 a15 15 0 0 1 -30 0 z"/>
+      <path d="M210 -40 h26 v62 a13 13 0 0 1 -26 0 z"/>
+    </g>
+  </g>
+  <rect x="64" y="770" width="896" height="100" fill="url(#haz)"/>
+  <rect x="362" y="788" width="300" height="64" fill="#111"/>
+  <text x="512" y="838" text-anchor="middle" font-family="Anton" font-size="48" fill="#F4F1EA" letter-spacing="8">EST. 2026</text>
+</svg>
