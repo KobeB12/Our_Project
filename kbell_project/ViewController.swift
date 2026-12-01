@@ -8,7 +8,7 @@
 import UIKit
 import Security
 
-class ViewController: UIViewController {
+class ViewController: UIViewController, UITextFieldDelegate {
 
     // MARK: - Outlets
 
@@ -27,6 +27,34 @@ class ViewController: UIViewController {
         // Set keyboard types
         usernameTextField.autocapitalizationType = .none
         usernameTextField.autocorrectionType = .no
+
+        // Let this screen respond to the keyboard's Return key
+        usernameTextField.delegate = self
+        passwordTextField.delegate = self
+        usernameTextField.returnKeyType = .next
+        passwordTextField.returnKeyType = .done
+    }
+
+
+    // MARK: - Show Keyboard Automatically
+    // When the screen appears, put the cursor in Username so the keyboard pops up
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        usernameTextField.becomeFirstResponder()
+    }
+
+
+    // MARK: - Return Key
+    // Username -> jumps to Password. Password -> closes the keyboard.
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if textField == usernameTextField {
+            passwordTextField.becomeFirstResponder()
+        } else {
+            textField.resignFirstResponder()
+        }
+        return true
     }
 
 
@@ -113,10 +141,8 @@ class ViewController: UIViewController {
         if username == savedUsername &&
             password == savedPassword {
 
-            showAlert(
-                title: "Login Successful!",
-                message: "Welcome back, \(username)!"
-            )
+            // Correct login: go to the Shop screen
+            performSegue(withIdentifier: "goToShop", sender: self)
 
         } else {
 
@@ -226,6 +252,12 @@ class ViewController: UIViewController {
         )
     }
 
+
+    // MARK: - Hide Keyboard
+    // Tap anywhere on the screen to close the keyboard
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        view.endEditing(true)
+    }
+
 }
-
-
